@@ -113,6 +113,23 @@
               alt="Casa com painéis solares no telhado, inversor e bateria na parede externa"
             />
 
+            <!-- Reuse the daytime finish on both facades. The window stays open to the lit interior. -->
+            <svg
+              width="0"
+              height="0"
+              style="position: absolute"
+              aria-hidden="true"
+            >
+              <defs>
+                <clipPath id="facade" clipPathUnits="objectBoundingBox">
+                  <path
+                    clip-rule="evenodd"
+                    transform="scale(0.0007974481658692185 0.0011494252873563218)"
+                    d="M277 74 L704 282 1145 308 1145 367 1101 344 1066 382 1106 416 1145 425 1145 568 1116 590 1096 593 1128 548 1089 550 1104 515 1067 524 1032 550 982 517 970 518 984 558 933 548 967 593 929 584 941 611 920 611 943 642 702 657 685 603 684 349 91 382 91 356 350 340 350 316 465 307 465 332 606 323 606 256 277 98Z M940 348 1078 354 1078 504 940 507Z M353 134 364 139 364 314 353 315Z"
+                  />
+                </clipPath>
+              </defs>
+            </svg>
             <canvas hidden aria-label="Maquete 3D da casa solar"></canvas>
             <svg class="diagram" aria-hidden="true" viewBox="0 0 1254 870">
               <defs>

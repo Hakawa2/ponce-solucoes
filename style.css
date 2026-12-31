@@ -439,3 +439,14 @@ figure:not(.night) .moon {
 .diagram {
   transform: translateZ(0);
 }
+.scene .facade {
+  display: none;
+  position: absolute;
+  inset: 0;
+  clip-path: url(#facade);
+  mix-blend-mode: normal;
+  mask-image: none;
+}
+.night:not(.interactive) .scene .facade {
+  display: block;
+}

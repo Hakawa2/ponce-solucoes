@@ -23,7 +23,7 @@ export function build(canvas) {
     trim = "#414349",
     oak = "#aa7045",
     white = "#e3e0d6",
-    wall = "#a7a5a1";
+    wall = new T.MeshBasicMaterial({ color: "#d3d2d0" });
   function add(geometry, mat, x, y, z, rx = 0, ry = 0, rz = 0) {
     geometry.applyMatrix4(
       new T.Matrix4().makeRotationFromEuler(new T.Euler(rx, ry, rz)),
@@ -47,7 +47,7 @@ export function build(canvas) {
   // Structural shell and timber soffit
   box(wall, 0, 1.76, -2.37, 7, 2.9, 0.2);
   box(wall, -3.4, 1.76, 0, 0.2, 2.9, 4.8);
-  box(trim, 3.4, 1.76, 0, 0.2, 2.9, 4.8);
+  box(wall, 3.4, 1.76, 0, 0.2, 2.9, 4.8);
   box(dark, 0, 3.2, 0, 7, 0.22, 4.9);
   box(dark, 0, 3.04, 2.48, 7.64, 0.18, 1.13);
   box(oak, 0, 2.94, 2.49, 7.53, 0.035, 1.07);
@@ -116,7 +116,7 @@ export function build(canvas) {
     const x = -3.45 + i * 0.1,
       h = height(x) - 3.29;
     box(i % 10 === 0 ? dark : glass, x, 3.3 + h / 2, 2.28, 0.101, h, 0.1);
-    box(trim, x, 3.3 + h / 2, -0.04, 0.101, h, 4.55);
+    box(wall, x, 3.3 + h / 2, -0.04, 0.101, h, 4.55);
   }
   function roof(m, x, z, w, d, offset, thickness) {
     box(

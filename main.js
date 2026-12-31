@@ -3,6 +3,10 @@ const figure = document.querySelector("figure");
 const scene = figure.querySelector(".scene");
 const image = scene.querySelector("img"),
   canvas = scene.querySelector("canvas");
+const facade = image.cloneNode(false);
+facade.className = "facade";
+facade.alt = "";
+image.after(facade);
 const controls = figure.querySelector("figcaption [role=group]");
 const rotate = scene.querySelector(".rotate"),
   orbit = figure.querySelector(".orbit");
