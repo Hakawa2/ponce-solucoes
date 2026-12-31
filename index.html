@@ -102,28 +102,45 @@
           >
         </div>
         <figure>
-          <div class="scene">
+          <div class="scene" aria-label="Casa solar interativa" role="group">
             <img
-              src="assets/casa.webp"
-              srcset="assets/casa-sm.webp 700w, assets/casa.webp 1254w"
+              src="assets/dia.webp"
+              srcset="assets/dia-sm.webp 700w, assets/dia.webp 1254w"
               sizes="(max-width: 760px) 96vw, 56vw"
               width="1254"
               height="870"
               fetchpriority="high"
               alt="Casa com painéis solares no telhado, inversor e bateria na parede externa"
             />
-            <svg aria-hidden="true" viewBox="0 0 1254 870">
+
+            <canvas hidden aria-label="Maquete 3D da casa solar"></canvas>
+            <svg class="diagram" aria-hidden="true" viewBox="0 0 1254 870">
+              <defs>
+                <radialGradient id="sunlight">
+                  <stop stop-color="#fffbd2" />
+                  <stop offset=".24" stop-color="#ffce36" stop-opacity=".8" />
+                  <stop offset="1" stop-color="#ffad14" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <g class="sun">
+                <circle cx="999" cy="83" r="117" fill="url(#sunlight)" />
+                <circle cx="999" cy="83" r="41" fill="#fff6a3" />
+              </g>
               <path
-                class="solar"
-                d="M622 222 706 274 804 280 Q820 281 820 298V386"
+                class="moon"
+                fill="#fff4cd"
+                d="M1010 40a44 44 0 1 0 34 67 47 47 0 0 1-34-67"
               />
-              <path
-                class="battery"
-                d="M804 465V494Q804 504 816 504H856Q866 504 866 516V527"
-              />
+              <g id="lines"></g>
             </svg>
+            <button class="rotate" hidden>↻ Girar em 3D</button>
           </div>
           <figcaption>
+            <div class="orbit" hidden>
+              <button aria-label="Girar para a esquerda">↶</button>
+              <button>Voltar à foto</button>
+              <button aria-label="Girar para a direita">↷</button>
+            </div>
             <div role="group" aria-label="Simular período do dia" hidden>
               <button aria-pressed="true">
                 <svg aria-hidden="true" viewBox="0 0 24 24">
@@ -140,8 +157,10 @@
               </button>
             </div>
             <small aria-live="polite"
-              >Os painéis alimentam a casa e carregam a bateria.</small
+              >Os painéis alimentam a casa pelo quadro e carregam a
+              bateria.</small
             >
+            <span id="status" role="status"></span>
           </figcaption>
         </figure>
       </section>

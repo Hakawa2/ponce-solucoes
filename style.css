@@ -153,57 +153,12 @@ figure {
   height: auto;
   mix-blend-mode: screen;
   mask-image: linear-gradient(transparent, #000 6%, #000 80%, transparent);
-  filter: brightness(1.13);
-  transition: filter 0.65s;
-}
-.scene svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  stroke: #fff;
-  stroke-width: 6;
-  filter: drop-shadow(0 0 7px #ffb000);
-}
-.scene path {
-  stroke-dasharray: 35 400;
-  animation: flow 2.4s linear 2;
-}
-.scene .battery {
-  animation-delay: 1.4s;
-}
-@keyframes flow {
-  from {
-    stroke-dashoffset: 35;
-  }
-  to {
-    stroke-dashoffset: -400;
-  }
-}
-.night img {
-  filter: brightness(0.75) saturate(1.4);
-}
-.night .scene:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse at 39% 55%, #ffad4140, transparent 32%),
-    linear-gradient(#09173590, transparent 50%);
-  mask-image: radial-gradient(ellipse, #000 40%, transparent 71%);
-}
-.night .solar {
-  opacity: 0;
-  animation: none;
-}
-.night .battery {
-  animation: flow 2s reverse 2;
 }
 figcaption {
   justify-content: center;
   flex-direction: column;
   gap: 10px;
-  margin-top: -4%;
+  margin-top: 0;
   position: relative;
 }
 figcaption div:not([hidden]) {
@@ -361,11 +316,126 @@ footer {
   :root {
     scroll-behavior: auto;
   }
-  .scene path,
-  .night .battery {
+}
+[hidden] {
+  display: none !important;
+}
+.scene {
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+.scene:active {
+  cursor: grabbing;
+}
+.scene img {
+  pointer-events: none;
+}
+.scene canvas,
+.diagram {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  stroke: none;
+}
+.scene canvas {
+  background: radial-gradient(
+    ellipse 50% 24% at 50% 76%,
+    #000 30%,
+    transparent
+  );
+}
+.interactive img,
+.interactive .rotate,
+.night .sun,
+figure:not(.night) .moon {
+  visibility: hidden;
+}
+.interactive .rotate {
+  display: none;
+}
+.rotate {
+  position: absolute;
+  bottom: 1%;
+  right: 1%;
+  border: 1px solid #555659;
+  background: #191a1ce8;
+  font-size: 13px;
+  padding: 10px 14px;
+}
+.rotate:hover,
+.orbit button:hover {
+  color: var(--yellow);
+}
+.orbit button:first-child,
+.orbit button:last-child {
+  font-size: 22px;
+  padding: 6px 14px;
+}
+#status:empty {
+  display: none;
+}
+#status {
+  font-size: 13px;
+  text-align: center;
+  color: #ddd;
+}
+.diagram path:not(.moon) {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.wire {
+  stroke: #352701;
+  stroke-width: 12;
+}
+.core {
+  stroke: #ffc400;
+  stroke-width: 8;
+}
+.beam {
+  stroke: #ffda63;
+  stroke-width: 4;
+  opacity: 0.6;
+}
+.pulse {
+  stroke: #fff;
+  stroke-width: 6;
+  stroke-dasharray: 10 90;
+  animation: energy 1.85s linear infinite;
+}
+.night .core {
+  stroke: #ffb325;
+}
+@keyframes energy {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+.paused .pulse {
+  animation-play-state: paused;
+}
+@media (max-width: 760px) {
+  .rotate {
+    right: 0;
+    bottom: 0;
+    font-size: 12px;
+  }
+  figcaption {
+    margin-top: 10px;
+  }
+  small {
+    max-width: 34ch;
+    min-height: 3.1em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
     animation: none;
   }
-  .scene img {
-    transition: none;
-  }
+}
+.diagram {
+  transform: translateZ(0);
 }
