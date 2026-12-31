@@ -450,3 +450,36 @@ figure:not(.night) .moon {
 .night:not(.interactive) .scene .facade {
   display: block;
 }
+
+/* Give the solar halo and the edge of the canopy their own breathing room. */
+.diagram {
+  overflow: visible;
+}
+.scene {
+  width: 96%;
+  margin-inline: auto;
+}
+.foliage {
+  position: absolute;
+  left: calc(100% - 0.5px);
+  top: 0;
+  width: 3%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  mask-image: radial-gradient(
+    ellipse 99% 7.5% at 0% 30%,
+    #000 50%,
+    transparent 100%
+  );
+}
+.scene .foliage img {
+  position: absolute;
+  right: 100%;
+  width: 3333.333%;
+  max-width: none;
+  transform-origin: right center;
+  transform: scaleX(-1) skewY(7deg);
+  mask-image: none;
+}

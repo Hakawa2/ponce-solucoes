@@ -7,6 +7,12 @@ const facade = image.cloneNode(false);
 facade.className = "facade";
 facade.alt = "";
 image.after(facade);
+const foliage = document.createElement("span");
+foliage.className = "foliage";
+const leaves = image.cloneNode(false);
+leaves.alt = "";
+foliage.append(leaves);
+image.after(foliage);
 const controls = figure.querySelector("figcaption [role=group]");
 const rotate = scene.querySelector(".rotate"),
   orbit = figure.querySelector(".orbit");
@@ -164,6 +170,8 @@ modes.forEach(
       image.srcset =
         "assets/" + name + "-sm.webp 700w, assets/" + name + ".webp 1254w";
       image.src = "assets/" + name + ".webp";
+      leaves.srcset = image.srcset;
+      leaves.src = image.src;
       caption.textContent = night
         ? "A bateria envia energia ao inversor e o quadro distribui para a casa."
         : daytime;
@@ -189,7 +197,8 @@ async function explore() {
   loading = true;
   rotate.textContent = "Abrindo 3D…";
   try {
-    if (!draw) draw = (await import("./assets/house.js?v=white1")).build(canvas);
+    if (!draw)
+      draw = (await import("./assets/house.js?v=white1")).build(canvas);
     canvas.hidden = orbit.hidden = false;
     figure.classList.add("interactive");
     refresh();
