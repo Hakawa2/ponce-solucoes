@@ -23,7 +23,7 @@ export function build(canvas) {
     trim = "#414349",
     oak = "#aa7045",
     white = "#e3e0d6",
-    wall = new T.MeshBasicMaterial({ color: "#d3d2d0" });
+    wall = new T.MeshBasicMaterial({ color: "#ffffff" });
   function add(geometry, mat, x, y, z, rx = 0, ry = 0, rz = 0) {
     geometry.applyMatrix4(
       new T.Matrix4().makeRotationFromEuler(new T.Euler(rx, ry, rz)),

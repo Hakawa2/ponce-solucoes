@@ -189,7 +189,7 @@ async function explore() {
   loading = true;
   rotate.textContent = "Abrindo 3D…";
   try {
-    if (!draw) draw = (await import("./assets/house.js")).build(canvas);
+    if (!draw) draw = (await import("./assets/house.js?v=white1")).build(canvas);
     canvas.hidden = orbit.hidden = false;
     figure.classList.add("interactive");
     refresh();
