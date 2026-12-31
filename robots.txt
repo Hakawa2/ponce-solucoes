@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hakawa2.github.io/ponce-solucoes/sitemap.xml
